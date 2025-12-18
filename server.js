@@ -1,6 +1,6 @@
 // Simple Express server for Stripe checkout session creation
 // Run with: node server.js
-// Make sure to set Stripe credentials in environment variables or create a .env file
+// Make sure to set STRIPE_SECRET_KEY environment variable or create a .env file
 
 require('dotenv').config(); // Load environment variables from .env file
 const express = require('express');
@@ -24,8 +24,9 @@ app.use(express.urlencoded({ extended: true }));
 const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
 
 if (!process.env.STRIPE_SECRET_KEY) {
-  console.error('ERROR: Stripe credentials not configured!');
-  console.error('Please set your Stripe credentials in the .env file or as an environment variable.');
+  console.error('ERROR: STRIPE_SECRET_KEY environment variable is not set!');
+  console.error('Please set it before running the server:');
+  console.error('  export STRIPE_SECRET_KEY=sk_test_...');
   process.exit(1);
 }
 

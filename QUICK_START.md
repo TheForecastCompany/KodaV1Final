@@ -42,9 +42,9 @@ The React app will start on port 3000 and automatically proxy payment requests t
 - Check that port 3001 is not blocked
 - Restart both terminals
 
-**If you get "Stripe credentials not set":**
+**If you get "STRIPE_SECRET_KEY not set":**
 - Make sure `.env` file exists in `gig-finder-app/` directory
-- Check that it contains your Stripe credentials
+- Check that it contains: `STRIPE_SECRET_KEY=sk_test_...`
 
 **If npm run server fails:**
 - Run `npm install` first to install dependencies
