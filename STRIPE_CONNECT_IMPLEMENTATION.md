@@ -145,7 +145,7 @@ Added a new "Payments" tab in Settings that displays the StripeConnectOnboarding
 
 ## Environment Variables
 
-No additional environment variables needed. Uses existing `STRIPE_SECRET_KEY`.
+No additional environment variables needed. Uses existing Stripe credentials configuration.
 
 ## Notes
 

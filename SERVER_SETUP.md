@@ -9,17 +9,9 @@ The payment functionality requires a backend server to create Stripe checkout se
    npm install
    ```
 
-2. **Create a `.env` file** in the `gig-finder-app` directory with your Stripe secret key:
-   ```
-   STRIPE_SECRET_KEY=sk_test_YOUR_STRIPE_SECRET_KEY_HERE
-   ```
+2. **Create a `.env` file** in the `gig-finder-app` directory with your Stripe credentials.
    
-   **Important:** Make sure `.env` is in your `.gitignore` file to keep your secret key secure!
-   
-   Alternatively, you can set it as an environment variable:
-   ```bash
-   export STRIPE_SECRET_KEY=sk_test_YOUR_STRIPE_SECRET_KEY_HERE
-   ```
+   **Important:** Make sure `.env` is in your `.gitignore` file to keep your credentials secure!
 
 3. **Start the payment server:**
    ```bash
@@ -42,7 +34,7 @@ The payment functionality requires a backend server to create Stripe checkout se
 ## Important Notes
 
 - The server must be running for payments to work
-- Make sure your Stripe secret key is set correctly
+- Make sure your Stripe credentials are set correctly in the `.env` file
 - The React app's `package.json` includes a proxy configuration to forward requests to the backend
 - For production, you'll need to deploy this server separately or use Supabase Edge Functions
 

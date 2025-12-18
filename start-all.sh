@@ -9,7 +9,7 @@ echo ""
 # Check if .env exists
 if [ ! -f .env ]; then
     echo "❌ Error: .env file not found!"
-    echo "Please create .env file with STRIPE_SECRET_KEY"
+    echo "Please create .env file with your Stripe credentials"
     exit 1
 fi
 

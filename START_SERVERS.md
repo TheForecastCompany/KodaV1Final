@@ -93,11 +93,8 @@ lsof -ti:3001 | xargs kill -9
 lsof -ti:3000 | xargs kill -9
 ```
 
-### "STRIPE_SECRET_KEY not set"
-**Solution:** Make sure `.env` file exists with:
-```
-STRIPE_SECRET_KEY=sk_test_YOUR_STRIPE_SECRET_KEY_HERE
-```
+### "Stripe credentials not set"
+**Solution:** Make sure `.env` file exists with your Stripe credentials configured.
 
 ### "Cannot connect to payment server"
 **Solution:** 
