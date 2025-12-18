@@ -1,0 +1,356 @@
+/* VideoFeed.css - TikTok/Instagram Reels Style */
+
+.feed-container {
+  /* Account for navbar (~80px) and footer (~80px) - extra clearance */
+  height: calc(100vh - 160px);
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  background: #000;
+  color: #fff;
+  font-family: var(--appearance-font-family);
+  /* Hide scrollbar for seamless scrolling */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+/* Hide scrollbar for Chrome, Safari, Opera */
+.feed-container::-webkit-scrollbar {
+  display: none;
+}
+  
+.video-card {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  /* Account for navbar (~80px) and footer (~80px) - extra clearance */
+  height: calc(100vh - 160px);
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  overflow: hidden;
+}
+  
+video {
+  height: calc(100vh - 160px);
+  width: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+.api-video-wrapper {
+  height: calc(100vh - 160px);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.api-video-wrapper > div {
+  height: 100% !important;
+  width: 100% !important;
+}
+
+.api-video-wrapper video {
+  height: calc(100vh - 160px) !important;
+  width: 100% !important;
+  object-fit: cover !important;
+  background: #000;
+}
+  
+.video-placeholder {
+  height: calc(100vh - 160px);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #222;
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-style: italic;
+}
+  
+/* Video Info Section (Left Side - TikTok Style) */
+.video-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 80px; /* Leave space for action buttons */
+  padding: 20px 16px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.video-username {
+  font-weight: var(--font-weight-bold);
+  color: #fff;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+  pointer-events: auto;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.video-username:hover {
+  text-decoration: underline;
+}
+
+.video-title {
+  font-weight: var(--font-weight-semibold);
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  line-height: 1.4;
+  max-width: 100%;
+  word-wrap: break-word;
+}
+
+.video-description {
+  font-weight: var(--font-weight-normal);
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+  line-height: 1.4;
+  opacity: 0.95;
+}
+
+.video-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+  margin-top: 8px;
+}
+
+.video-duration,
+.video-views {
+  font-weight: var(--font-weight-medium);
+}
+
+/* Action Buttons (Right Side - TikTok Style) */
+.video-actions {
+  position: absolute;
+  right: 12px;
+  bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.video-action-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  transition: transform 0.2s ease;
+  color: #fff;
+}
+
+.video-action-button:hover {
+  transform: scale(1.1);
+}
+
+.video-action-button:active {
+  transform: scale(0.95);
+}
+
+.video-action-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  font-size: 24px;
+}
+
+.video-action-button:hover .video-action-icon {
+  background: rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1);
+}
+
+.video-action-button.liked .video-action-icon {
+  background: rgba(255, 48, 64, 0.3);
+  border-color: #ff3040;
+  color: #ff3040;
+}
+
+.video-action-count {
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-semibold);
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  margin-top: 2px;
+}
+
+/* User Avatar in Actions */
+.video-user-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.video-user-avatar:hover {
+  transform: scale(1.1);
+}
+  
+.video-loading-state,
+.video-error-state,
+.video-empty-state {
+  height: calc(100vh - 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  color: #fff;
+  font-size: 1.1rem;
+  background: #000;
+}
+
+.video-error-state {
+  color: #ff3040;
+}
+
+.video-loading-more {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.7);
+  background: #000;
+}
+
+.video-placeholder {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-style: italic;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .feed-container {
+    /* Mobile navbar and footer might be slightly different */
+    height: calc(100vh - 150px);
+  }
+
+  .video-card {
+    height: calc(100vh - 150px);
+  }
+
+  video,
+  .api-video-wrapper,
+  .api-video-wrapper video,
+  .video-placeholder,
+  .video-loading-state,
+  .video-error-state,
+  .video-empty-state {
+    height: calc(100vh - 150px) !important;
+  }
+
+  .video-actions {
+    right: 8px;
+    bottom: 60px;
+    gap: 16px;
+  }
+
+  .video-action-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+  }
+
+  .video-user-avatar {
+    width: 44px;
+    height: 44px;
+  }
+
+  .video-info {
+    right: 70px;
+    padding: 16px 12px;
+  }
+
+  .video-title {
+    font-size: 0.85rem;
+  }
+
+  .video-description {
+    font-size: 0.8rem;
+  }
+
+  .video-meta {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .feed-container {
+    /* Smaller mobile navbar and footer */
+    height: calc(100vh - 140px);
+  }
+
+  .video-card {
+    height: calc(100vh - 140px);
+  }
+
+  video,
+  .api-video-wrapper,
+  .api-video-wrapper video,
+  .video-placeholder,
+  .video-loading-state,
+  .video-error-state,
+  .video-empty-state {
+    height: calc(100vh - 140px) !important;
+  }
+
+  .video-actions {
+    right: 6px;
+    bottom: 50px;
+    gap: 12px;
+  }
+
+  .video-action-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .video-user-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .video-info {
+    right: 60px;
+    padding: 12px 10px;
+  }
+}
+  

@@ -1,0 +1,206 @@
+/* GigList.css - Facebook-style feed layout with dark mode */
+
+.gig-list-container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 20px 16px 100px 16px;
+  background-color: transparent;
+  min-height: 100vh;
+  font-family: var(--appearance-font-family);
+}
+
+.gig-list-container > h2 {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 0 0 16px 0;
+  padding: 0 8px;
+}
+
+.loading-text,
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+/* Facebook-style feed */
+.gig-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Facebook-style post card */
+.gig-post-card {
+  background-color: var(--bg-elevated);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px var(--shadow);
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--border-color);
+}
+
+.gig-post-card:hover {
+  box-shadow: 0 16px 32px var(--shadow-orange), 0 8px 24px var(--shadow);
+  transform: translateY(-2px);
+  border-color: var(--brand-orange);
+}
+
+.gig-post-card:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.gig-post-card:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+/* Header with avatar and venue info */
+.gig-post-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.gig-post-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: var(--bg-tertiary);
+}
+
+.gig-post-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gig-post-header-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.gig-post-venue-name {
+  font-weight: var(--font-weight-semibold);
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+  line-height: 1.3333;
+  margin-bottom: 2px;
+}
+
+.gig-post-time {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.2308;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Title */
+.gig-post-title {
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-bottom: 8px;
+  word-wrap: break-word;
+}
+
+/* Description */
+.gig-post-description {
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+  line-height: 1.3333;
+  margin-bottom: 12px;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+/* Event Details Box */
+.gig-post-details {
+  background-color: var(--bg-tertiary);
+  border-radius: var(--appearance-border-radius);
+  padding: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.gig-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+
+.gig-detail-icon {
+  font-size: 1.125rem;
+  width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.gig-detail-text {
+  flex: 1;
+  font-weight: var(--font-weight-medium);
+}
+
+/* Footer */
+.gig-post-footer {
+  padding-top: 8px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gig-post-attending {
+  font-size: 0.8125rem;
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-semibold);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .gig-list-container {
+    padding: 16px 12px 100px 12px;
+  }
+
+  .gig-post-card {
+    padding: 12px;
+  }
+
+  .gig-post-title {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .gig-list-container > h2 {
+    font-size: 1.25rem;
+    padding: 0 4px;
+  }
+
+  .gig-post-details {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .gig-detail-item {
+    font-size: 0.875rem;
+  }
+}

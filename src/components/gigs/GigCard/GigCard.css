@@ -1,0 +1,210 @@
+/* Gig Card Container - Modern, Premium Styling */
+.gig-card-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 48px;
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-secondary) 100%);
+  border-radius: 20px;
+  box-shadow: 
+    0 4px 6px -1px var(--shadow),
+    0 10px 15px -3px var(--shadow),
+    0 20px 25px -5px var(--shadow);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  max-width: 1000px;
+  margin: 32px auto;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  font-family: var(--appearance-font-family);
+  backdrop-filter: blur(10px);
+}
+
+/* Animated top accent bar */
+.gig-card-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, 
+    var(--brand-orange) 0%, 
+    var(--brand-orange-light) 50%, 
+    var(--brand-orange) 100%);
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Subtle background pattern */
+.gig-card-container::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 88, 0, 0.03) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.gig-card-container:hover {
+  box-shadow: 
+    0 10px 15px -3px var(--shadow-hover),
+    0 20px 25px -5px var(--shadow-hover),
+    0 30px 40px -10px var(--shadow-hover),
+    0 0 0 1px var(--brand-orange),
+    0 0 40px -10px var(--shadow-orange);
+  border-color: var(--brand-orange);
+  transform: translateY(-6px) scale(1.01);
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-secondary) 100%);
+}
+
+.gig-card-container:hover::before {
+  opacity: 1;
+}
+
+.gig-card-container:hover::after {
+  opacity: 1;
+}
+
+/* Gig Details */
+.gig-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.gig-details h1 {
+  font-size: 2rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.gig-details p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+.gig-details .gig-datetime {
+  font-size: 1rem;
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-semibold);
+}
+
+.gig-details .gig-price {
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--brand-orange);
+}
+
+/* Loading / Error States */
+.gig-card-loading, .gig-card-error {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  text-align: center;
+  margin-top: 32px;
+  padding: 32px;
+  background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
+  border-radius: 16px;
+  border: 2px dashed var(--border-color);
+  box-shadow: 0 4px 12px var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.gig-card-error {
+  color: var(--error-red);
+  font-weight: var(--font-weight-semibold);
+  background: linear-gradient(135deg, 
+    rgba(217, 83, 79, 0.15) 0%, 
+    rgba(217, 83, 79, 0.08) 100%);
+  border-color: var(--error-red);
+  border-style: solid;
+  box-shadow: 0 4px 12px rgba(217, 83, 79, 0.2);
+}
+
+.gig-card-loading {
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-medium);
+  position: relative;
+  overflow: hidden;
+}
+
+.gig-card-loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  animation: loading-shimmer 1.5s infinite;
+}
+
+@keyframes loading-shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .gig-card-container {
+    max-width: 95%;
+    padding: 36px 32px;
+    margin: 24px auto;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .gig-card-container {
+    padding: 28px 24px;
+    margin: 16px auto;
+    gap: 24px;
+    border-radius: 16px;
+  }
+
+  .gig-details h1 {
+    font-size: 1.75rem;
+  }
+
+  .gig-details {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gig-card-container {
+    padding: 24px 20px;
+    margin: 12px auto;
+    gap: 20px;
+    border-radius: 12px;
+  }
+
+  .gig-details h1 {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,235 @@
+/* ReportModal.css */
+.report-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.report-modal-content {
+  background: var(--bg-primary);
+  border-radius: 16px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px var(--shadow-hover);
+  animation: modalSlideIn 0.3s ease-out;
+  color: var(--text-primary);
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.report-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.report-modal-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+}
+
+.report-modal-close {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.report-modal-close:hover {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.report-modal-body {
+  padding: 24px;
+}
+
+.report-modal-subtitle {
+  margin-bottom: 24px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.report-modal-subtitle strong {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.report-form-group {
+  margin-bottom: 20px;
+}
+
+.report-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.report-form-group .required {
+  color: #FF5800;
+}
+
+.report-form-group select,
+.report-form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #000000 !important;
+}
+
+.report-form-group select:focus,
+.report-form-group textarea:focus {
+  outline: none;
+  border-color: var(--brand-orange);
+}
+
+.report-form-group select:disabled,
+.report-form-group textarea:disabled {
+  background: var(--bg-secondary);
+  cursor: not-allowed;
+}
+
+.report-form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.report-error {
+  background: #fee;
+  border: 1px solid #fcc;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 20px;
+  color: #c33;
+}
+
+.report-error p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.report-success {
+  background: #efe;
+  border: 1px solid #cfc;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  color: #3c3;
+}
+
+.report-success p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.report-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.report-btn-cancel,
+.report-btn-submit {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.report-btn-cancel {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+
+.report-btn-cancel:hover:not(:disabled) {
+  background: var(--bg-tertiary);
+}
+
+.report-btn-submit {
+  background: #FF5800;
+  color: white;
+}
+
+.report-btn-submit:hover:not(:disabled) {
+  background: #e04a00;
+  transform: translateY(-1px);
+}
+
+.report-btn-cancel:disabled,
+.report-btn-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .report-modal-content {
+    max-width: 100%;
+    margin: 0;
+    border-radius: 16px 16px 0 0;
+    max-height: 95vh;
+  }
+
+  .report-modal-header,
+  .report-modal-body {
+    padding: 20px;
+  }
+
+  .report-modal-actions {
+    flex-direction: column;
+  }
+
+  .report-btn-cancel,
+  .report-btn-submit {
+    width: 100%;
+  }
+}
+
+
+

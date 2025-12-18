@@ -1,0 +1,335 @@
+/* MusicianApplyForm.css - Premium, Modern Styling */
+
+.gig-card-apply {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-secondary) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 
+    0 4px 6px -1px var(--shadow),
+    0 10px 15px -3px var(--shadow),
+    0 20px 25px -5px var(--shadow);
+  width: 100%;
+  max-width: 100%;
+  margin-top: 32px;
+  font-family: var(--appearance-font-family);
+  color: var(--text-primary);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.gig-card-apply::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand-orange), var(--brand-orange-light));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.gig-card-apply:hover {
+  box-shadow: 
+    0 10px 15px -3px var(--shadow-hover),
+    0 20px 25px -5px var(--shadow-hover),
+    0 30px 40px -10px var(--shadow-hover),
+    0 0 0 1px var(--brand-orange),
+    0 0 40px -10px var(--shadow-orange);
+  border-color: var(--brand-orange);
+  transform: translateY(-4px);
+}
+
+.gig-card-apply:hover::before {
+  opacity: 1;
+}
+
+/* Header Section */
+.gig-apply-header {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--border-color);
+  position: relative;
+}
+
+.gig-apply-header::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand-orange), var(--brand-orange-light));
+}
+
+.gig-card-apply h3 {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-extrabold);
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gig-apply-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+  font-weight: var(--font-weight-normal);
+}
+
+/* Form Groups */
+.gig-apply-form-group {
+  margin-bottom: 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.gig-card-apply label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.label-icon {
+  font-size: 1.2rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.label-required {
+  color: var(--error-red);
+  font-weight: var(--font-weight-bold);
+  margin-left: 2px;
+}
+
+/* Price Input */
+.gig-apply-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.gig-apply-currency {
+  position: absolute;
+  left: 16px;
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-semibold);
+  font-size: 1.1rem;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gig-apply-price-input,
+.gig-card-apply input[type="number"] {
+  width: 100%;
+  padding: 14px 16px 14px 36px;
+  font-size: 1.1rem;
+  border: 2px solid var(--input-border);
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(135deg, var(--input-bg) 0%, var(--bg-secondary) 100%);
+  color: var(--text-primary);
+  font-family: var(--appearance-font-family);
+  font-weight: var(--font-weight-medium);
+}
+
+.gig-apply-price-input:focus,
+.gig-card-apply input[type="number"]:focus {
+  outline: none;
+  border-color: var(--brand-orange);
+  box-shadow: 
+    0 0 0 4px var(--shadow-orange),
+    0 4px 12px var(--shadow);
+  transform: translateY(-1px);
+  background: var(--input-bg);
+}
+
+.gig-apply-hint {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0;
+  padding-left: 4px;
+  font-weight: var(--font-weight-normal);
+}
+
+/* Message Textarea */
+.gig-apply-message-input,
+.gig-card-apply textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 14px 16px;
+  font-size: 1rem;
+  border: 2px solid var(--input-border);
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(135deg, var(--input-bg) 0%, var(--bg-secondary) 100%);
+  color: var(--text-primary);
+  font-family: var(--appearance-font-family);
+  line-height: 1.6;
+  resize: vertical;
+  min-height: 120px;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.gig-apply-message-input:focus,
+.gig-card-apply textarea:focus {
+  outline: none;
+  border-color: var(--brand-orange);
+  box-shadow: 
+    0 0 0 4px var(--shadow-orange),
+    0 4px 12px var(--shadow);
+  transform: translateY(-1px);
+  background: var(--input-bg);
+}
+
+.gig-apply-char-count {
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+  margin-top: 6px;
+  padding-right: 4px;
+  font-weight: var(--font-weight-normal);
+}
+
+/* Submit Button */
+.gig-card-button {
+  width: 100%;
+  background: linear-gradient(135deg, var(--brand-orange) 0%, var(--brand-orange-light) 100%);
+  color: var(--white);
+  font-weight: var(--font-weight-bold);
+  padding: 16px 24px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 4px 12px var(--shadow-orange),
+    0 2px 4px rgba(255, 88, 0, 0.2);
+  font-size: 1.05rem;
+  font-family: var(--appearance-font-family);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.gig-card-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.gig-card-button:hover:not(:disabled)::before {
+  left: 100%;
+}
+
+.gig-card-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--brand-orange-light) 0%, var(--brand-orange) 100%);
+  transform: translateY(-3px);
+  box-shadow: 
+    0 8px 20px var(--shadow-orange),
+    0 4px 8px rgba(255, 88, 0, 0.3);
+}
+
+.gig-card-button:active:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 
+    0 4px 12px var(--shadow-orange),
+    0 2px 4px rgba(255, 88, 0, 0.2);
+}
+
+.gig-card-button:disabled {
+  background: linear-gradient(135deg, var(--text-tertiary) 0%, var(--text-secondary) 100%);
+  cursor: not-allowed;
+  opacity: 0.6;
+  box-shadow: none;
+  transform: none;
+}
+
+.button-icon {
+  font-size: 1.2rem;
+  font-weight: var(--font-weight-bold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .gig-card-apply {
+    padding: 24px 20px;
+    margin-top: 24px;
+    width: 100%;
+    border-radius: 16px;
+  }
+
+  .gig-card-apply h3 {
+    font-size: 1.35rem;
+  }
+
+  .gig-apply-header {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+  }
+
+  .gig-apply-form-group {
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gig-card-apply {
+    padding: 20px 16px;
+    margin-top: 20px;
+    border-radius: 12px;
+  }
+
+  .gig-card-apply h3 {
+    font-size: 1.25rem;
+  }
+
+  .gig-apply-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .gig-card-button {
+    padding: 14px 20px;
+    font-size: 1rem;
+  }
+}
+  

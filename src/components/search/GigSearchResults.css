@@ -1,0 +1,263 @@
+/* GigSearchResults.css */
+/* Polished Instagram/LinkedIn style for Gig Search Results */
+
+.gig-results-container {
+  max-width: 980px;
+  margin: 32px auto;
+  padding: 26px 32px;
+  background: var(--bg-elevated);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px var(--shadow);
+  border: 1px solid var(--border-color);
+  backdrop-filter: saturate(180%) blur(12px);
+  color: var(--text-primary);
+  font-family: var(--appearance-font-family);
+  user-select: none;
+}
+
+.gig-results-heading {
+  font-weight: var(--font-weight-extrabold);
+  font-size: 1.75rem;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  user-select: text;
+}
+
+/* Search actions row */
+.search-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+/* Save search button */
+.save-search-button {
+  padding: 12px 24px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 1rem;
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 1.8px solid var(--border-color);
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--shadow);
+  transition: all 0.3s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.save-search-button:hover:not(:disabled),
+.save-search-button:focus:not(:disabled) {
+  outline: none;
+  border-color: var(--brand-orange);
+  box-shadow: 0 6px 18px var(--shadow-orange);
+  background: var(--bg-tertiary);
+  color: var(--brand-orange);
+  transform: translateY(-2px);
+}
+
+.save-search-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.save-search-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Save search message */
+.save-search-message {
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  user-select: text;
+}
+
+.save-search-message.success {
+  background: rgba(40, 167, 69, 0.1);
+  color: var(--success-green);
+  border: 1px solid rgba(40, 167, 69, 0.3);
+}
+
+.save-search-message.error {
+  background: rgba(217, 83, 79, 0.1);
+  color: var(--error-red);
+  border: 1px solid rgba(217, 83, 79, 0.3);
+}
+
+/* Status messages: loading, error, no results */
+.gig-message {
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary);
+  margin: 20px 0;
+  padding: 16px;
+  user-select: text;
+  text-align: center;
+  transition: color 0.3s ease;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.gig-message.error {
+  color: var(--error-red);
+  font-weight: var(--font-weight-bold);
+  background: rgba(217, 83, 79, 0.1);
+  border-color: rgba(217, 83, 79, 0.3);
+}
+
+/* Gig list - grid layout */
+.gig-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .gig-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Individual gig card */
+.gig-card {
+  background: var(--bg-elevated);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px var(--shadow);
+  padding: 22px 26px;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  user-select: none;
+  min-height: 240px;
+  border: 1px solid var(--border-color);
+}
+
+.gig-card:hover,
+.gig-card:focus-visible {
+  outline: none;
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 20px 48px var(--shadow-orange), 0 8px 26px var(--shadow);
+  border-color: var(--brand-orange);
+}
+
+/* Gig Title */
+.gig-title {
+  font-size: 1.3rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  line-height: 1.2;
+  user-select: text;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Venue and Date line */
+.gig-venue,
+.gig-date {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-semibold);
+  user-select: text;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+/* Description text */
+.gig-description {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  user-select: text;
+  flex-grow: 1;
+  overflow-wrap: break-word;
+  margin: 0;
+}
+
+/* Price and Duration details */
+.gig-detail {
+  font-size: 0.88rem;
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-bold);
+  user-select: text;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Posted date */
+.gig-posted {
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--text-tertiary);
+  user-select: text;
+  text-align: right;
+  margin-top: auto;
+}
+
+/* Responsive behavior */
+@media (max-width: 560px) {
+  .gig-results-container {
+    margin: 20px 16px;
+    padding: 20px 20px;
+    border-radius: 14px;
+  }
+
+  .gig-results-heading {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .search-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .save-search-button {
+    width: 100%;
+  }
+
+  .gig-list {
+    grid-template-columns: 1fr;
+  }
+
+  .gig-card {
+    padding: 18px 20px;
+    min-height: unset;
+  }
+
+  .gig-title {
+    font-size: 1.15rem;
+  }
+
+  .gig-venue,
+  .gig-date,
+  .gig-detail {
+    font-size: 0.9rem;
+  }
+
+  .gig-posted {
+    font-size: 0.75rem;
+  }
+}
+
+  

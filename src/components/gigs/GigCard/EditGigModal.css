@@ -1,0 +1,156 @@
+/* EditGigModal.css - Cohesive styling */
+
+.edit-gig-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--bg-elevated);
+  padding: 32px 36px;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px var(--shadow), 0 4px 12px rgba(0, 0, 0, 0.2);
+  max-width: 500px;
+  width: 90%;
+  z-index: 1000;
+  font-family: var(--appearance-font-family);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.edit-gig-modal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand-orange), var(--brand-orange-light));
+  border-radius: 12px 12px 0 0;
+}
+
+/* Form labels */
+.edit-gig-modal label {
+  display: flex;
+  flex-direction: column;
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: 16px;
+  user-select: none;
+  font-size: 1rem;
+  color: var(--text-primary);
+  gap: 8px;
+}
+
+/* Inputs & textarea */
+.edit-gig-modal input,
+.edit-gig-modal textarea {
+  margin-top: 0;
+  padding: 12px 16px;
+  border: 2px solid var(--input-border);
+  border-radius: var(--appearance-border-radius);
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  color: var(--text-primary);
+  background-color: var(--input-bg);
+  resize: vertical;
+}
+
+.edit-gig-modal input:focus,
+.edit-gig-modal textarea:focus {
+  outline: none;
+  border-color: var(--brand-orange);
+  box-shadow: 0 0 0 3px var(--shadow-orange);
+}
+
+.edit-gig-modal textarea {
+  min-height: 100px;
+  line-height: 1.6;
+}
+
+/* Error message */
+.edit-gig-modal > form > div:first-child {
+  font-weight: var(--font-weight-semibold);
+  user-select: none;
+  color: var(--error-red);
+  padding: 12px 16px;
+  background-color: rgba(217, 83, 79, 0.1);
+  border-left: 3px solid var(--error-red);
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+/* Buttons container */
+.edit-gig-modal form > div:last-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Buttons */
+.edit-gig-modal button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--appearance-border-radius);
+  cursor: pointer;
+  font-weight: var(--font-weight-semibold);
+  font-size: 1rem;
+  user-select: none;
+  transition: all 0.3s ease;
+  min-width: 110px;
+  flex: 1;
+}
+
+/* Save button */
+.edit-gig-modal button[type="submit"] {
+  background-color: var(--brand-orange);
+  color: var(--white);
+  box-shadow: 0 4px 12px var(--shadow-orange);
+}
+
+.edit-gig-modal button[type="submit"]:hover:not(:disabled) {
+  background-color: var(--brand-orange-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--shadow-orange);
+}
+
+.edit-gig-modal button[type="submit"]:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Cancel button */
+.edit-gig-modal button[type="button"] {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.edit-gig-modal button[type="button"]:hover:not(:disabled) {
+  background-color: var(--bg-secondary);
+  border-color: var(--brand-orange);
+  color: var(--brand-orange);
+}
+
+/* Disabled state */
+.edit-gig-modal button:disabled {
+  background-color: var(--text-tertiary);
+  cursor: not-allowed;
+  color: var(--text-secondary);
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .edit-gig-modal {
+    padding: 24px 20px;
+  }
+
+  .edit-gig-modal button {
+    font-size: 0.95rem;
+    min-width: 90px;
+    padding: 10px 16px;
+  }
+}
+  

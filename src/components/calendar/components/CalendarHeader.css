@@ -1,0 +1,75 @@
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.calendar-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.calendar-header-icon {
+  font-size: 1.75rem;
+  color: var(--brand-orange);
+  filter: drop-shadow(0 2px 4px rgba(255, 88, 0, 0.3));
+}
+
+.calendar-header-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--brand-orange) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.calendar-download-button {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, var(--brand-orange), var(--brand-orange-light));
+  color: var(--white);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: var(--font-weight-semibold);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px var(--shadow-orange);
+  white-space: nowrap;
+}
+
+.calendar-download-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--shadow-orange);
+}
+
+.calendar-download-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.calendar-download-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .calendar-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .calendar-header-title {
+    font-size: 1.5rem;
+  }
+
+  .calendar-download-button {
+    width: 100%;
+  }
+}
+

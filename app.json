@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "93553cfd-a4bb-42a4-b402-659be8fcccb3"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.hc2501366.frontend",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    }
+  }
+}

@@ -1,0 +1,317 @@
+/* MusicianSearchResults.css */
+/* Polished Instagram/LinkedIn style for Musician Search Results - matching VenueSearchResults */
+
+.search-container {
+  max-width: 980px;
+  margin: 32px auto;
+  padding: 26px 32px;
+  background: var(--bg-elevated);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px var(--shadow);
+  border: 1px solid var(--border-color);
+  backdrop-filter: saturate(180%) blur(12px);
+  color: var(--text-primary);
+  font-family: var(--appearance-font-family);
+  user-select: none;
+}
+
+.search-container > h2 {
+  font-weight: var(--font-weight-extrabold);
+  font-size: 1.75rem;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  user-select: text;
+}
+
+/* Filter Section - matching venue filter bar style */
+.filter-section {
+  margin-bottom: 24px;
+}
+
+.genre-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.genre-filter strong {
+  font-size: 1rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  user-select: none;
+}
+
+/* Pill-style checkboxes matching venue filter inputs */
+.genre-checkboxes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.genre-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background: var(--input-bg);
+  border: 1.5px solid var(--border-color);
+  cursor: pointer;
+  font-weight: var(--font-weight-semibold);
+  font-size: 1rem;
+  color: var(--text-secondary);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  position: relative;
+}
+
+.genre-label input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+}
+
+.genre-label:focus-within {
+  outline: 3px solid rgba(255, 127, 51, 0.16);
+  outline-offset: 4px;
+  }
+
+.genre-label.checked,
+.genre-label:has(input[type="checkbox"]:checked) {
+  background: var(--bg-tertiary);
+  border-color: var(--brand-orange);
+  box-shadow: 0 6px 18px var(--shadow-orange);
+  color: var(--brand-orange);
+  transform: translateY(-2px);
+}
+
+.genre-label:active {
+  transform: translateY(0);
+}
+
+/* Loading, error, no results text */
+.search-container p {
+  margin: 20px 0;
+  padding: 16px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 1rem;
+  color: var(--text-secondary);
+  user-select: text;
+  text-align: center;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.error {
+  color: var(--error-red);
+  font-weight: var(--font-weight-bold);
+  background: rgba(217, 83, 79, 0.1);
+  border-color: rgba(217, 83, 79, 0.3);
+  user-select: text;
+}
+
+/* Results Grid */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Musician result card */
+.result-card {
+  background: var(--bg-elevated);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px var(--shadow);
+  padding: 22px 26px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+  user-select: none;
+  border: 1px solid var(--border-color);
+  min-height: 200px;
+  text-align: center;
+}
+
+.result-card:hover,
+.result-card:focus-visible {
+  outline: none;
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 20px 48px var(--shadow-orange), 0 8px 26px var(--shadow);
+  border-color: var(--brand-orange);
+}
+
+/* Avatar */
+.result-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 3px solid var(--border-color);
+  box-shadow: 0 6px 18px var(--shadow);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.result-card:hover .result-avatar {
+  transform: scale(1.05);
+}
+
+/* Musician name */
+.result-card h3 {
+  font-weight: var(--font-weight-extrabold);
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  margin: 0;
+  user-select: text;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+/* Result info container */
+.result-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  align-items: center;
+}
+
+/* Genres text */
+.result-genres {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  user-select: text;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Rating */
+.rating {
+  font-weight: var(--font-weight-bold);
+  font-size: 1.1rem;
+  color: var(--brand-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: auto;
+  user-select: none;
+}
+
+/* Detail page back button */
+.search-detail {
+  max-width: 720px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  user-select: text;
+}
+
+.back-button {
+  background: transparent;
+  border: none;
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-bold);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  transition: font-weight 0.25s ease;
+  user-select: none;
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+  font-weight: var(--font-weight-extrabold);
+  outline: none;
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .results-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .search-container {
+    margin: 20px 16px;
+    padding: 20px 20px;
+    border-radius: 14px;
+  }
+
+  .search-container > h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-section {
+    margin-bottom: 20px;
+  }
+
+  .genre-filter {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .genre-checkboxes {
+    width: 100%;
+  }
+
+  .genre-label {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .result-card {
+    min-height: auto;
+    padding: 20px 22px;
+  }
+
+  .result-avatar {
+    width: 70px;
+    height: 70px;
+  }
+
+  .result-card h3 {
+    font-size: 1.15rem;
+  }
+}

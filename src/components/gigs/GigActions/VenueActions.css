@@ -1,0 +1,355 @@
+/* VenueActions.css - Cohesive styling */
+
+/* Container buttons styling */
+.gig-card-button {
+  width: 100%;
+  padding: 12px 20px;
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--appearance-border-radius);
+  cursor: pointer;
+  user-select: none;
+  border: none;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px var(--shadow);
+  margin-bottom: 12px;
+  font-family: var(--appearance-font-family);
+}
+
+.gig-card-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--shadow-hover);
+}
+
+.gig-card-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.gig-card-button:disabled {
+  background-color: var(--bg-tertiary) !important;
+  color: var(--text-secondary) !important;
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+/* Edit Gig Button */
+.gig-card-button.edit-btn {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.gig-card-button.edit-btn:hover:not(:disabled) {
+  background-color: var(--bg-secondary);
+  border-color: var(--brand-orange);
+  color: var(--brand-orange);
+}
+
+/* Close/Reopen Applications Button */
+.gig-card-button.close-applications-btn {
+  background-color: var(--error-red);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(217, 83, 79, 0.3);
+}
+
+.gig-card-button.close-applications-btn:hover:not(:disabled) {
+  background-color: #c82333;
+  box-shadow: 0 6px 16px rgba(217, 83, 79, 0.4);
+}
+
+.gig-card-button.reopen-applications-btn {
+  background-color: var(--success-green);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.gig-card-button.reopen-applications-btn:hover:not(:disabled) {
+  background-color: #218838;
+  box-shadow: 0 6px 16px rgba(40, 167, 69, 0.4);
+}
+
+/* Send Payment Button */
+.gig-card-button.send-payment-btn {
+  background-color: var(--info-blue);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);
+}
+
+.gig-card-button.send-payment-btn:hover:not(:disabled) {
+  background-color: #0056b3;
+  box-shadow: 0 6px 16px rgba(23, 162, 184, 0.4);
+}
+
+/* Applicants heading */
+h3 {
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-bold);
+  margin-top: 20px;
+  margin-bottom: 16px;
+  user-select: none;
+  font-size: 1.5rem;
+}
+
+/* Applicants list */
+.gig-card-applicants-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  background-color: var(--bg-elevated);
+  box-shadow: 0 4px 12px var(--shadow);
+  font-family: var(--appearance-font-family);
+}
+
+/* Custom scrollbar for applicants list */
+.gig-card-applicants-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.gig-card-applicants-list::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+}
+
+.gig-card-applicants-list::-webkit-scrollbar-thumb {
+  background: var(--brand-orange);
+  border-radius: 4px;
+}
+
+.gig-card-applicants-list::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-orange-light);
+}
+
+.gig-card-applicants-list li {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--text-primary);
+  transition: background-color 0.2s ease;
+}
+
+.gig-card-applicants-list li:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.gig-card-applicants-list li:last-child {
+  border-bottom: none;
+}
+
+/* Applicant info container */
+.gig-card-applicant-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Applicant avatar */
+.gig-card-applicant-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+/* Applicant musician link */
+.gig-card-applicants-list li a {
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  user-select: text;
+  transition: color 0.2s ease;
+}
+
+.gig-card-applicants-list li a:hover {
+  text-decoration: underline;
+  color: var(--brand-orange-light);
+}
+
+/* Applicant details (price and status) */
+.gig-card-applicant-details {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Applicant message */
+.gig-card-applicant-message {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, 
+    rgba(255, 88, 0, 0.06) 0%, 
+    rgba(255, 88, 0, 0.02) 100%);
+  border-left: 3px solid var(--brand-orange);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.gig-card-applicant-message:hover {
+  background: linear-gradient(135deg, 
+    rgba(255, 88, 0, 0.08) 0%, 
+    rgba(255, 88, 0, 0.04) 100%);
+  border-left-color: var(--brand-orange-light);
+}
+
+.gig-card-applicant-message-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.message-icon {
+  font-size: 1rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.gig-card-applicant-message-header strong {
+  font-weight: var(--font-weight-semibold);
+  color: var(--brand-orange);
+}
+
+.gig-card-applicant-message-text {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.gig-card-applicant-price {
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.gig-card-applicant-status {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-semibold);
+  text-transform: capitalize;
+}
+
+.gig-card-applicant-status.pending {
+  background-color: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
+}
+
+.gig-card-applicant-status.accepted {
+  background-color: rgba(40, 167, 69, 0.2);
+  color: #28a745;
+}
+
+.gig-card-applicant-status.rejected {
+  background-color: rgba(220, 53, 69, 0.2);
+  color: #dc3545;
+}
+
+/* Buttons container */
+.gig-card-applicant-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Buttons inside list items */
+.gig-card-applicants-list button {
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  border-radius: var(--appearance-border-radius);
+  font-weight: var(--font-weight-semibold);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.gig-card-applicants-list .accept-btn {
+  background-color: var(--success-green);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+}
+
+.gig-card-applicants-list .accept-btn:hover:not(:disabled) {
+  background-color: #218838;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+}
+
+.gig-card-applicants-list .accept-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.gig-card-applicants-list .reject-btn {
+  background-color: var(--error-red);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(217, 83, 79, 0.3);
+}
+
+.gig-card-applicants-list .reject-btn:hover:not(:disabled) {
+  background-color: #c82333;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
+}
+
+.gig-card-applicants-list .reject-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.gig-card-applicants-list .message-btn {
+  background-color: var(--info-blue);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(23, 162, 184, 0.3);
+}
+
+.gig-card-applicants-list .message-btn:hover:not(:disabled) {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(23, 162, 184, 0.4);
+}
+
+.gig-card-applicants-list .message-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.gig-card-applicants-list button:disabled {
+  background-color: var(--bg-tertiary) !important;
+  color: var(--text-secondary) !important;
+  cursor: not-allowed;
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+/* No applicants message */
+.gig-card-no-applicants {
+  color: var(--text-secondary);
+  font-style: italic;
+  text-align: center;
+  padding: 24px;
+  margin: 0;
+  background-color: var(--bg-tertiary);
+  border-radius: var(--appearance-border-radius);
+  border: 1px dashed var(--border-color);
+  font-size: 1rem;
+}

@@ -1,0 +1,198 @@
+.role-checklist {
+  background-color: var(--bg-elevated);
+  border-radius: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 24px var(--shadow);
+  color: var(--text-primary);
+}
+
+.role-checklist--compact {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+.role-checklist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.role-checklist-header h3 {
+  font-size: 0.95rem;
+  font-weight: var(--font-weight-semibold);
+  margin: 0;
+}
+
+.role-checklist-progress {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.role-checklist-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.role-checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 0;
+  transition: background-color 0.2s ease;
+  border-radius: 6px;
+}
+
+.role-checklist-item:hover {
+  background-color: rgba(255, 88, 0, 0.05);
+}
+
+.role-checklist-item.completed .role-checklist-title {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.role-checklist-checkbox {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  border-radius: 999px;
+  border: 2px solid var(--input-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+  background-color: var(--white);
+  color: var(--brand-dark);
+  flex-shrink: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.role-checklist-item.completed .role-checklist-checkbox {
+  background: var(--success-green);
+  border-color: var(--success-green);
+  color: var(--white);
+}
+
+.role-checklist-text {
+  flex: 1;
+  text-align: left;
+}
+
+.role-checklist-title {
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.role-checklist-description {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Completion Screen */
+.role-checklist-completion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  min-height: 300px;
+}
+
+.role-checklist--compact .role-checklist-completion {
+  padding: 32px 20px;
+  min-height: 280px;
+}
+
+.completion-logo-container {
+  margin-bottom: 24px;
+  animation: fadeInScale 0.6s ease-out;
+}
+
+.completion-logo {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(255, 88, 0, 0.2));
+}
+
+.completion-title {
+  font-size: 2rem;
+  font-weight: var(--font-weight-extrabold);
+  color: var(--brand-orange);
+  margin: 0 0 16px 0;
+  animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+
+.completion-message {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0 0 32px 0;
+  max-width: 400px;
+  animation: fadeInUp 0.6s ease-out 0.4s both;
+}
+
+.completion-dismiss-btn {
+  padding: 12px 32px;
+  background: linear-gradient(135deg, var(--brand-orange), var(--brand-orange-light));
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(255, 88, 0, 0.3);
+  animation: fadeInUp 0.6s ease-out 0.6s both;
+}
+
+.completion-dismiss-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 88, 0, 0.4);
+}
+
+.completion-dismiss-btn:active {
+  transform: translateY(0);
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+

@@ -1,0 +1,452 @@
+/* --------------------------------------------------
+   GigFinder Pro - Basic Global Styles
+   -------------------------------------------------- */
+
+/* Import Inter font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+/* -------------------- THEME VARIABLES -------------------- */
+:root {
+  --color-primary: #235f5c;
+  --color-secondary: #4f8a8b;
+  --color-accent: #f2c57c;
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-text: #2b2e3b;
+  --color-muted: #6c6f7c;
+  --color-border: #e0e2e5;
+
+  --font-base: var(--appearance-font-family, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+/* Dark Mode */
+.dark-mode {
+  --color-bg: #1e1e2f;
+  --color-surface: #2a2a3d;
+  --color-text: #e4e4f0;
+  --color-border: #3a3a4f;
+}
+
+/* -------------------- GLOBAL RESET -------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--appearance-font-family, var(--font-base));
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+/* Links */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* -------------------- LAYOUT -------------------- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header / Nav */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-surface);
+  padding: 16px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.top-bar .logo {
+  display: flex;
+  align-items: center;
+  font-weight: var(--font-weight-semibold);
+  font-size: 1.25rem;
+}
+
+.top-bar .logo img {
+  height: 32px;
+  margin-right: 10px;
+}
+
+.nav-search {
+  flex: 1;
+  margin: 0 24px;
+}
+
+.nav-search input {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  background-color: #fff;
+}
+
+.nav-search input:focus {
+  border-color: var(--color-secondary);
+  outline: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.actions .icon {
+  width: 24px;
+  height: 24px;
+  fill: var(--color-muted);
+  cursor: pointer;
+}
+
+.actions .avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* -------------------- CARDS -------------------- */
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.gig-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.gig-card .meta {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+/* -------------------- BUTTONS -------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-medium);
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+
+/* -------------------- AUTH STYLES -------------------- */
+.auth-container {
+  max-width: 400px;
+  margin: 60px auto;
+  text-align: center;
+}
+
+.auth-title {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input-field {
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+}
+
+.btn-google {
+  background-color: #4285F4;
+  color: #fff;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.error-text {
+  color: #d9534f;
+  margin-top: 12px;
+}
+
+.success-text {
+  color: #5cb85c;
+  margin-top: 12px;
+}
+
+/* -------------------- CALENDAR -------------------- */
+.calendar-container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.calendar-title {
+  font-size: 1.8rem;
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.calendar-wrapper {
+  background: var(--color-surface);
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 30px;
+}
+
+/* -------------------- FEED -------------------- */
+.feed-container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.feed-title {
+  font-size: 1.8rem;
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.video-feed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.video-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.video-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.video-header h3 {
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  margin: 0;
+}
+
+.video-wrapper {
+  position: relative;
+  background: #000;
+  padding: 8px;
+}
+
+.video-player {
+  width: 100%;
+  border-radius: 8px;
+  background: #000;
+}
+
+.video-placeholder {
+  color: gray;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 40px 0;
+}
+
+/* -------------------- FIND GIGS -------------------- */
+.find-gigs {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.find-gigs-title {
+  font-size: 1.8rem;
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: 20px;
+}
+
+.primary-btn {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: var(--font-weight-medium);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.error-msg {
+  color: #d32f2f;
+  margin-top: 16px;
+  font-weight: var(--font-weight-medium);
+}
+
+.empty-msg {
+  color: gray;
+  margin-top: 16px;
+}
+
+/* Venue Grid */
+.venue-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.venue-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: left;
+}
+
+.venue-name {
+  font-size: 1.2rem;
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: 8px;
+}
+
+.venue-address {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.venue-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-accent);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+/* -------------------- HOME SECTION -------------------- */
+.home-section {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.gig-post-card {
+  background: var(--color-surface);
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.gig-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.gig-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.past-gigs {
+  margin-bottom: 24px;
+}
+
+.gig-card {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: #fff;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.gig-text {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.gig-date {
+  font-size: 0.85rem;
+  color: gray;
+}
+
+.upcoming-gigs ul {
+  list-style: none;
+  padding: 0;
+}
+
+.upcoming-gig-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+.calendar-section {
+  padding: 20px;
+}
+
+.calendar-header h2 {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+

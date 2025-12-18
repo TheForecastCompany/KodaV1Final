@@ -1,0 +1,293 @@
+/* VenueSearchResults.css */
+/* Polished Instagram/LinkedIn style for Venue Search Results */
+
+.search-container {
+  max-width: 980px;
+  margin: 32px auto;
+  padding: 26px 32px;
+  background: var(--bg-elevated);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px var(--shadow);
+  border: 1px solid var(--border-color);
+  backdrop-filter: saturate(180%) blur(12px);
+  color: var(--text-primary);
+  font-family: var(--appearance-font-family);
+  user-select: none;
+}
+
+.search-container > h2 {
+  font-weight: var(--font-weight-extrabold);
+  font-size: 1.75rem;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  user-select: text;
+}
+
+/* Filter Bar - aligned with Instagram style but for inputs */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+  justify-content: center;
+}
+
+.filter-bar input[type="text"],
+.filter-bar input[type="number"] {
+  flex: 1 1 200px;
+  min-width: 160px;
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  border-radius: 9999px; /* pill shape */
+  border: 1.5px solid var(--border-color);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  outline-offset: 3px;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  user-select: text;
+}
+
+.filter-bar input[type="text"]::placeholder,
+.filter-bar input[type="number"]::placeholder {
+  color: var(--text-tertiary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.filter-bar input[type="text"]:hover,
+.filter-bar input[type="number"]:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-secondary);
+}
+
+.filter-bar input[type="text"]:focus,
+.filter-bar input[type="number"]:focus {
+  background: var(--bg-tertiary);
+  border-color: var(--brand-orange);
+  box-shadow: 0 6px 18px var(--shadow-orange);
+  outline: none;
+}
+
+/* Loading, error, no results text */
+.search-container p {
+  margin: 20px 0;
+  padding: 16px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 1rem;
+  color: var(--text-secondary);
+  user-select: text;
+  text-align: center;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.error {
+  color: var(--error-red);
+  font-weight: var(--font-weight-bold);
+  background: rgba(217, 83, 79, 0.1);
+  border-color: rgba(217, 83, 79, 0.3);
+  user-select: text;
+}
+
+/* Results Grid */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Venue result card */
+.result-card {
+  background: var(--bg-elevated);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px var(--shadow);
+  padding: 22px 26px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+  user-select: none;
+  border: 1px solid var(--border-color);
+  min-height: 200px;
+}
+
+/* Profile picture in result card */
+.result-card-image {
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 8px;
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.result-card:hover,
+.result-card:focus-visible {
+  outline: none;
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 20px 48px var(--shadow-orange), 0 8px 26px var(--shadow);
+  border-color: var(--brand-orange);
+}
+
+/* Venue name */
+.result-card h3 {
+  font-weight: var(--font-weight-extrabold);
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  margin: 0;
+  user-select: text;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Info lines */
+.result-card p {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: text;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+/* Link styling */
+.result-card a {
+  font-weight: var(--font-weight-bold);
+  color: var(--brand-orange);
+  text-decoration: none;
+  transition: color 0.25s ease;
+  user-select: text;
+}
+
+.result-card a:hover,
+.result-card a:focus-visible {
+  color: #cc4b00;
+  text-decoration: underline;
+  outline: none;
+}
+
+/* Rating */
+.rating {
+  font-weight: var(--font-weight-bold);
+  font-size: 1.1rem;
+  color: var(--brand-orange);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  user-select: none;
+}
+
+.star-icon {
+  color: var(--brand-orange);
+  font-size: 1.35rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.15));
+}
+
+/* Detail page back button */
+.search-detail {
+  max-width: 720px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  user-select: text;
+}
+
+.back-button {
+  background: transparent;
+  border: none;
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-bold);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  transition: font-weight 0.25s ease;
+  user-select: none;
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+  font-weight: var(--font-weight-extrabold);
+  outline: none;
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .results-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .search-container {
+    margin: 20px 16px;
+    padding: 20px 20px;
+    border-radius: 14px;
+  }
+
+  .search-container > h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .filter-bar input[type="text"],
+  .filter-bar input[type="number"] {
+    flex: unset;
+    width: 100%;
+    min-width: unset;
+  }
+
+  .result-card {
+    min-height: auto;
+    padding: 20px 22px;
+  }
+
+  .result-card h3 {
+    font-size: 1.15rem;
+  }
+
+  .result-card p {
+    font-size: 0.9rem;
+  }
+}
+

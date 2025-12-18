@@ -1,0 +1,136 @@
+/* GigForm.css - Cohesive styling with brand-orange system */
+
+/* Container */
+.gig-form-container {
+  max-width: 600px;
+  margin: 3rem auto;
+  padding: 32px 28px;
+  background-color: var(--bg-elevated);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px var(--shadow);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: var(--appearance-font-family);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gig-form-container:hover {
+  box-shadow: 0 12px 32px var(--shadow-hover);
+  border-color: var(--brand-orange);
+  transform: translateY(-2px);
+}
+
+/* Heading */
+.gig-form-container h2 {
+  font-size: 2rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+
+/* Error message */
+.gig-form-error {
+  color: var(--error-red);
+  margin-bottom: 16px;
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  padding: 12px 16px;
+  background-color: rgba(217, 83, 79, 0.1);
+  border-left: 3px solid var(--error-red);
+  border-radius: 8px;
+}
+
+/* Form layout */
+.gig-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Label & Inputs */
+.gig-form label {
+  font-weight: var(--font-weight-semibold);
+  font-size: 1rem;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 8px;
+}
+
+.gig-input,
+.gig-textarea {
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 2px solid var(--input-border);
+  border-radius: var(--appearance-border-radius);
+  margin-top: 0;
+  transition: all 0.3s ease;
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  font-family: var(--appearance-font-family);
+}
+
+.gig-input:focus,
+.gig-textarea:focus {
+  outline: none;
+  border-color: var(--brand-orange);
+  box-shadow: 0 0 0 3px var(--shadow-orange);
+}
+
+.gig-textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+/* Submit Button */
+.gig-submit-btn {
+  background-color: var(--brand-orange);
+  color: var(--white);
+  padding: 14px 24px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 1rem;
+  border-radius: var(--appearance-border-radius);
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px var(--shadow-orange);
+  margin-top: 8px;
+}
+
+.gig-submit-btn:hover:not(:disabled) {
+  background-color: var(--brand-orange-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--shadow-orange);
+}
+
+.gig-submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.gig-submit-btn:disabled {
+  background-color: var(--text-tertiary);
+  cursor: not-allowed;
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .gig-form-container {
+    margin: 2rem 1rem;
+    padding: 24px 20px;
+  }
+
+  .gig-form-container h2 {
+    font-size: 1.75rem;
+  }
+
+  .gig-form {
+    gap: 16px;
+  }
+}
+  

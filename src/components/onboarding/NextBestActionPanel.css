@@ -1,0 +1,47 @@
+.next-best-action-panel {
+  background-color: rgba(255, 88, 0, 0.06);
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-color);
+  color: var(--brand-dark);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.next-best-action-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.next-best-action-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--brand-orange);
+}
+
+.next-best-action-title {
+  font-size: 0.95rem;
+  font-weight: var(--font-weight-semibold);
+  margin: 0 0 4px;
+}
+
+.next-best-action-body {
+  font-size: 0.85rem;
+  margin: 0 0 10px;
+  color: var(--text-secondary);
+}
+
+.next-best-action-button {
+  border-radius: 999px;
+  border: none;
+  padding: 6px 12px;
+  background: var(--brand-orange);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+

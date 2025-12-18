@@ -1,0 +1,38 @@
+/* MessageVenueButton.css - Cohesive styling */
+
+.gig-card-button {
+  background-color: var(--brand-orange);
+  color: var(--white);
+  border: none;
+  padding: 12px 20px;
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--appearance-border-radius);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px var(--shadow-orange);
+  font-size: 1rem;
+  display: inline-block;
+  text-align: center;
+  font-family: var(--appearance-font-family);
+  width: 100%;
+}
+
+.gig-card-button:hover:not(:disabled) {
+  background-color: var(--brand-orange-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--shadow-orange);
+}
+
+.gig-card-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.gig-card-button:disabled {
+  background-color: var(--text-tertiary);
+  cursor: not-allowed;
+  opacity: 0.6;
+  box-shadow: none;
+  color: var(--text-secondary);
+}
+  

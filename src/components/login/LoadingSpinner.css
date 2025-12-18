@@ -1,0 +1,46 @@
+:root {
+  --brand-orange: #FF5800;
+  --brand-orange-light: #FF7F33;
+  --spinner-size: 80px;
+  --spinner-border: 6px;
+}
+
+/* Center the spinner */
+.loading-spinner-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0;
+}
+
+/* Spinner ring around the logo */
+.logo-spinner {
+  width: var(--spinner-size);
+  height: var(--spinner-size);
+  border: var(--spinner-border) solid #f3f3f3;
+  border-top: var(--spinner-border) solid var(--brand-orange);
+  border-radius: 50%;
+  animation: spin 1.2s linear infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Logo inside the spinner */
+.spinner-logo {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+}
+
+/* Spin animation */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+  

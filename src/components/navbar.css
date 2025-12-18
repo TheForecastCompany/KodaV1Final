@@ -1,0 +1,197 @@
+/* Default Navbar (Desktop) with dark mode support */
+.navbar {
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 4px var(--shadow);
+  font-family: var(--appearance-font-family);
+  padding: 8px 24px; /* added horizontal padding */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Navbar layout */
+.navbar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  padding-left: 12px;   /* extra left padding */
+  padding-right: 12px;  /* extra right padding */
+}
+
+.navbar-left, .navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* increased gap from 8px to 16px */
+}
+
+.navbar-right {
+  gap: 20px; /* increased gap between notifications and logout */
+}
+
+/* Center logo container */
+.navbar-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  width: 100%;
+}
+
+/* Center logo */
+.worded-logo {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none; /* avoid intercepting clicks */
+  margin: 0 auto;
+  display: block;
+}
+
+/* Icon buttons (Profile, Settings, Messages, Notifications) */
+.icon-button {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  position: relative; /* For notification badge positioning */
+  padding: 8px;
+  border-radius: 6px;
+}
+
+/* Extra margin on notifications to separate from logout */
+.icon-button.notifications {
+  margin-right: -4px; /* slightly closer to logout */
+}
+
+.icon-button:hover {
+  color: var(--brand-orange);
+  background-color: var(--bg-tertiary);
+}
+
+/* Notification badge on icons - Cohesive styling matching notification system */
+.notification-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: linear-gradient(135deg, var(--brand-orange), var(--brand-orange-light));
+  color: var(--white);
+  border-radius: 50%;
+  min-width: 18px;
+  height: 18px;
+  font-size: 0.625rem; /* 10px / 16px base */
+  font-weight: var(--font-weight-bold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  pointer-events: none;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(255, 88, 0, 0.4), 0 0 0 2px var(--bg-secondary);
+  padding: 0 4px;
+  font-family: var(--appearance-font-family);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+}
+
+.icon-button:hover .notification-badge {
+  transform: scale(1.1);
+  box-shadow: 0 3px 12px rgba(255, 88, 0, 0.5), 0 0 0 2px var(--bg-secondary);
+}
+
+/* Logout button */
+.logout-button {
+  display: flex;
+  align-items: center;
+  padding: 6px 20px; /* wider padding for better spacing */
+  background-color: var(--error-red);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: var(--font-weight-medium);
+  transition: background-color 0.2s ease;
+  white-space: nowrap; /* prevent stacking */
+  min-width: 100px; /* slightly wider */
+}
+
+.logout-button:hover {
+  background-color: #ef5350;
+}
+
+/* --- Tab Bar --- */
+.navbar-tablist {
+  position: relative; /* enable absolute inside */
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-color);
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--bg-secondary);
+}
+
+.navbar-tablist li {
+  margin-right: 12px;
+}
+
+.navbar-tab {
+  background: none;
+  border: none;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 12px;
+  flex-grow: 1;
+  text-align: center;
+  position: relative;
+  font-size: 0.875rem; /* 14px / 16px base */
+  font-weight: var(--font-weight-medium);
+}
+
+.navbar-tab:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.navbar-tab.active {
+  /* In light mode the filled orange tab can disappear; keep background/text the same and just outline */
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+  padding: 14px 12px;
+  border: 1px solid var(--brand-orange);
+  box-shadow: 0 0 0 2px var(--shadow-orange);
+}
+
+.navbar-tab svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.2s ease;
+}
+
+.navbar-tab.active svg {
+  transform: scale(1.04);
+}
+
+/* Optional: Add spacing between icon and label in tab */
+.navbar-tab span {
+  margin-left: 6px;
+}

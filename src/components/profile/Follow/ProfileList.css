@@ -1,0 +1,173 @@
+/* ProfileList.css - Unified styling system for Following/Followers pages */
+
+.follow-page {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 24px;
+  font-family: var(--appearance-font-family);
+}
+
+.follow-page-title {
+  font-size: 2rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin-bottom: 32px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.empty-message {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-top: 40px;
+  padding: 24px;
+  background: var(--bg-elevated);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  padding: 24px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.profile-card {
+  background: var(--bg-elevated);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px var(--shadow);
+  padding: 24px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  border: 1px solid var(--border-color);
+  text-decoration: none;
+  color: var(--text-primary);
+  min-height: 280px;
+}
+
+.profile-card:hover,
+.profile-card:focus-visible {
+  outline: none;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px var(--shadow);
+  border-color: var(--border-hover);
+}
+
+.profile-card-image {
+  margin-bottom: 20px;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--border-color);
+  box-shadow: 0 4px 12px var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.profile-card:hover .profile-avatar {
+  transform: scale(1.05);
+  border-color: var(--brand-orange);
+  box-shadow: 0 6px 16px var(--shadow-orange);
+}
+
+.profile-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  align-items: center;
+}
+
+.profile-name {
+  font-weight: var(--font-weight-bold);
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin: 0;
+  user-select: text;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  line-height: 1.2;
+}
+
+.profile-role {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 0.95rem;
+  color: var(--brand-orange);
+  margin: 4px 0;
+}
+
+.role-icon {
+  font-size: 1.2rem;
+}
+
+.role-label {
+  user-select: text;
+}
+
+.profile-bio {
+  margin: 8px 0 0 0;
+  font-weight: var(--font-weight-medium);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  user-select: text;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .profiles-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  
+  .follow-page {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .profiles-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 16px 0;
+  }
+
+  .profile-card {
+    min-height: auto;
+    padding: 20px;
+  }
+
+  .profile-avatar {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .follow-page-title {
+    font-size: 1.75rem;
+    margin-bottom: 24px;
+  }
+}

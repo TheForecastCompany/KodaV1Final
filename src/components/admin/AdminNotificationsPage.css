@@ -1,0 +1,301 @@
+/* AdminNotificationsPage.css - Cohesive notification styling matching main Notifications page */
+
+.admin-notifications-container {
+  min-height: 100vh;
+  padding: 40px 20px 120px;
+  background: linear-gradient(135deg, var(--brand-orange-bg), var(--bg-primary));
+  background-size: 400% 400%;
+  animation: backgroundShift 18s ease infinite;
+  font-family: var(--appearance-font-family);
+  color: var(--text-primary);
+}
+
+@keyframes backgroundShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.admin-notifications-content {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.admin-notifications-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.admin-notifications-title {
+  font-size: 2.5rem;
+  font-weight: var(--font-weight-extrabold);
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  user-select: none;
+  text-shadow: 0 2px 4px var(--shadow);
+}
+
+.admin-notifications-subtitle {
+  font-size: 1.2rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--brand-orange);
+  font-style: italic;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.admin-notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.admin-notification-item {
+  background-color: var(--bg-elevated);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px var(--shadow);
+  padding: 20px 24px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-notification-item::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, var(--brand-orange), transparent 70%);
+  z-index: 0;
+  filter: blur(40px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.admin-notification-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px var(--shadow-orange), 0 8px 24px var(--shadow);
+  border-color: var(--brand-orange);
+}
+
+.admin-notification-item:hover::before {
+  opacity: 0.15;
+}
+
+.admin-notification-item:active {
+  transform: translateY(-2px);
+}
+
+.admin-notification-item:focus-visible {
+  outline: 3px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+/* Unread Notification Styling */
+.admin-notification-item.unread {
+  border-left: 4px solid var(--brand-orange);
+  background: linear-gradient(90deg, var(--shadow-orange), var(--bg-elevated));
+  border-color: var(--brand-orange);
+}
+
+.admin-notification-item.unread::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 12px;
+  height: 12px;
+  background: var(--brand-orange);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(255, 88, 0, 0.5);
+  z-index: 1;
+}
+
+/* Read Notification Styling */
+.admin-notification-item.read {
+  opacity: 0.85;
+  border-left: 4px solid transparent;
+}
+
+.admin-notification-header-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+
+.admin-notification-type {
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.admin-notification-time {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+.admin-notification-content {
+  position: relative;
+  z-index: 1;
+  font-size: 1rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+  font-weight: var(--font-weight-medium);
+  margin-top: 8px;
+}
+
+.admin-notification-item.unread .admin-notification-content {
+  font-weight: var(--font-weight-semibold);
+}
+
+.admin-notification-actions {
+  position: relative;
+  z-index: 1;
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.admin-mark-read-btn {
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--brand-orange);
+  border: 1.5px solid var(--brand-orange);
+  border-radius: 8px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  font-family: var(--appearance-font-family);
+}
+
+.admin-mark-read-btn:hover {
+  background-color: var(--brand-orange);
+  color: var(--white);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(255, 88, 0, 0.25);
+}
+
+.admin-mark-read-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(255, 88, 0, 0.2);
+}
+
+.admin-mark-read-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Loading State */
+.admin-notifications-loading {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: var(--bg-elevated);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px var(--shadow);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: var(--appearance-font-family);
+}
+
+/* Error State */
+.admin-notifications-error {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: var(--bg-elevated);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px var(--shadow);
+  border: 1px solid var(--error-red);
+  color: var(--error-red);
+  font-weight: var(--font-weight-semibold);
+  font-family: var(--appearance-font-family);
+}
+
+/* Empty State */
+.admin-notifications-empty {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: var(--bg-elevated);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px var(--shadow);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  opacity: 0.8;
+  font-family: var(--appearance-font-family);
+}
+
+.admin-notifications-empty-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.admin-notifications-empty-text {
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-medium);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .admin-notifications-container {
+    padding: 30px 16px 120px;
+  }
+
+  .admin-notifications-title {
+    font-size: 2rem;
+  }
+
+  .admin-notifications-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .admin-notification-item {
+    padding: 18px 20px;
+  }
+
+  .admin-notification-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-notifications-container {
+    padding: 24px 12px 120px;
+  }
+
+  .admin-notifications-title {
+    font-size: 1.75rem;
+  }
+
+  .admin-notifications-subtitle {
+    font-size: 1rem;
+  }
+
+  .admin-notification-item {
+    padding: 16px 18px;
+  }
+
+  .admin-mark-read-btn {
+    width: 100%;
+  }
+}
+
+

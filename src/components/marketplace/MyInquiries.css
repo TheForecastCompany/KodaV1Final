@@ -1,0 +1,580 @@
+/* MyInquiries.css */
+
+.my-inquiries-container {
+  min-height: 100vh;
+  padding: 40px 20px 120px;
+  background: linear-gradient(135deg, var(--brand-orange-bg), var(--bg-primary));
+  background-size: 400% 400%;
+  animation: backgroundShift 18s ease infinite;
+  font-family: var(--appearance-font-family);
+  color: var(--text-primary);
+}
+
+/* My Favorites Section within My Inquiries */
+.my-favorites-section {
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 2px solid var(--border-color);
+}
+
+.my-favorites-section .my-favorites-header {
+  max-width: 1200px;
+  margin: 0 auto 30px;
+  text-align: left;
+}
+
+.my-favorites-section .my-favorites-header h2 {
+  font-size: 36px;
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-bold);
+  margin: 0 0 8px;
+  text-align: left;
+}
+
+.my-favorites-section .my-favorites-header p {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin: 0;
+  text-align: left;
+}
+
+@keyframes backgroundShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.my-inquiries-header {
+  max-width: 1200px;
+  margin: 0 auto 30px;
+}
+
+/* Tab Switcher */
+.inquiries-tabs {
+  display: flex;
+  gap: 12px;
+  max-width: 1200px;
+  margin: 0 auto 30px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.inquiry-tab {
+  padding: 12px 24px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--appearance-font-family);
+}
+
+.inquiry-tab:hover {
+  color: var(--text-primary);
+  background-color: rgba(255, 88, 0, 0.05);
+}
+
+.inquiry-tab.active {
+  color: var(--brand-orange);
+  border-bottom-color: var(--brand-orange);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Purchase Card Styling */
+.purchase-card {
+  border-left: 4px solid #10b981;
+}
+
+.purchase-badge {
+  background-color: #10b981 !important;
+  color: white !important;
+}
+
+.my-inquiries-header h1 {
+  font-size: 36px;
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-bold);
+  margin: 0 0 8px;
+}
+
+.my-inquiries-header p {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.loading-state,
+.empty-state {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--bg-elevated);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px var(--shadow);
+  border: 1px solid var(--border-color);
+}
+
+.empty-state p {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.browse-listings-btn {
+  background: var(--brand-orange);
+  color: var(--white);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(255, 88, 0, 0.2);
+}
+
+.browse-listings-btn:hover {
+  background: var(--brand-orange-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(255, 88, 0, 0.3);
+}
+
+.inquiries-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 24px;
+}
+
+.inquiry-card {
+  background: var(--bg-elevated);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px var(--shadow);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: all 0.3s ease;
+}
+
+.inquiry-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px var(--shadow);
+  border-color: var(--brand-orange);
+}
+
+.inquiry-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.inquiry-listing-info {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+}
+
+.inquiry-listing-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.inquiry-listing-image.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+  font-size: 11px;
+  text-align: center;
+  padding: 4px;
+}
+
+.inquiry-listing-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.inquiry-listing-title {
+  font-size: 18px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin: 0 0 8px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.inquiry-listing-title:hover {
+  color: var(--brand-orange);
+}
+
+.inquiry-listing-price {
+  font-size: 20px;
+  font-weight: var(--font-weight-bold);
+  color: var(--brand-orange);
+  margin: 0;
+}
+
+.inquiry-status-badge {
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.inquiry-status-pending {
+  background: #ffc107;
+  color: var(--brand-dark);
+}
+
+.inquiry-status-answered {
+  background: var(--success-green);
+  color: var(--white);
+}
+
+.inquiry-status-closed {
+  background: var(--gray-medium);
+  color: var(--brand-dark);
+}
+
+.inquiry-status-offer_accepted {
+  background: var(--brand-orange);
+  color: var(--white);
+}
+
+.inquiry-status-payment_sent {
+  background: var(--success-green);
+  color: var(--white);
+}
+
+.offer-accepted-notice {
+  padding: 12px;
+  background: var(--brand-orange-bg);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+
+.payment-sent-notice {
+  padding: 12px;
+  background: var(--success-green-bg);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  color: var(--success-green);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+
+.inquiry-seller-info {
+  padding: 12px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+}
+
+.seller-label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+}
+
+.seller-details {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.seller-avatar,
+.seller-avatar-placeholder {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.seller-avatar-placeholder {
+  background: var(--brand-orange);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: var(--font-weight-bold);
+}
+
+.seller-name {
+  font-size: 14px;
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.inquiry-price-offering-section {
+  padding: 12px;
+  background: var(--brand-orange-bg);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.inquiry-price-offering-label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 6px;
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+}
+
+.inquiry-price-offering-amount {
+  font-size: 20px;
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-bold);
+}
+
+.inquiry-message-section {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.inquiry-message-label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+}
+
+.inquiry-message-content {
+  background: var(--bg-secondary);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.inquiry-message-content p {
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.6;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.inquiry-date {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.inquiry-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  flex-wrap: wrap;
+}
+
+.view-listing-btn,
+.send-payment-btn,
+.edit-inquiry-btn,
+.delete-inquiry-btn {
+  flex: 1;
+  min-width: 100px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.view-listing-btn {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.view-listing-btn:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--brand-orange);
+}
+
+.edit-inquiry-btn {
+  background: #17a2b8;
+  color: var(--white);
+}
+
+.edit-inquiry-btn:hover {
+  background: #138496;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(19, 132, 150, 0.3);
+}
+
+.delete-inquiry-btn {
+  background: var(--error-red);
+  color: var(--white);
+  position: relative;
+  z-index: 1;
+}
+
+.delete-inquiry-btn:hover {
+  background: #c82333;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(200, 35, 51, 0.3);
+}
+
+.delete-inquiry-btn:active {
+  transform: translateY(0);
+}
+
+.delete-inquiry-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.send-payment-btn {
+  background: var(--brand-orange);
+  color: var(--white);
+}
+
+.send-payment-btn:hover {
+  background: var(--brand-orange-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(255, 88, 0, 0.3);
+}
+
+.inquiry-edit-form {
+  padding: 16px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  margin-top: 12px;
+  border: 2px solid var(--brand-orange);
+}
+
+.inquiry-edit-price-offering {
+  margin-bottom: 12px;
+}
+
+.inquiry-edit-price-offering label {
+  display: block;
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.inquiry-edit-price-offering input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  background: var(--input-bg);
+  color: var(--text-primary);
+}
+
+.inquiry-edit-price-offering input:focus {
+  outline: none;
+  border-color: var(--brand-orange);
+  box-shadow: 0 0 0 3px var(--shadow-orange);
+}
+
+.inquiry-edit-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  margin-bottom: 12px;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  min-height: 80px;
+}
+
+.inquiry-edit-form textarea:focus {
+  outline: none;
+  border-color: var(--brand-orange);
+  box-shadow: 0 0 0 3px var(--shadow-orange);
+}
+
+.inquiry-edit-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.cancel-edit-btn,
+.save-edit-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cancel-edit-btn {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.cancel-edit-btn:hover {
+  background: var(--gray-dark);
+  color: var(--white);
+}
+
+.save-edit-btn {
+  background: var(--brand-orange);
+  color: var(--white);
+}
+
+.save-edit-btn:hover {
+  background: var(--brand-orange-light);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(255, 88, 0, 0.3);
+}
+
+.listing-deleted-notice {
+  padding: 12px;
+  background: var(--error-red);
+  color: var(--white);
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (max-width: 768px) {
+  .inquiries-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inquiry-actions {
+    flex-direction: column;
+  }
+}
+

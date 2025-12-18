@@ -1,0 +1,318 @@
+/* VenueApplications.css - Cohesive styling */
+
+/* Form container */
+.venue-app-container {
+  max-width: 800px;
+  margin: 32px auto;
+  padding: 40px 48px;
+  background-color: var(--bg-elevated);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px var(--shadow);
+  color: var(--text-primary);
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  font-family: var(--appearance-font-family);
+  position: relative;
+  overflow: hidden;
+}
+
+.venue-app-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand-orange), var(--brand-orange-light));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.venue-app-container:hover {
+  box-shadow: 0 12px 32px var(--shadow-hover), 0 4px 12px var(--shadow-orange);
+  border-color: var(--brand-orange);
+  transform: translateY(-2px);
+}
+
+.venue-app-container:hover::before {
+  opacity: 1;
+}
+
+/* Heading */
+.venue-app-container h2 {
+  font-size: 2rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin-bottom: 32px;
+  text-align: center;
+  margin-top: 0;
+  letter-spacing: -0.02em;
+}
+
+/* Error message */
+.venue-error {
+  color: var(--error-red);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: 20px;
+  text-align: center;
+  padding: 12px 16px;
+  background-color: rgba(217, 83, 79, 0.1);
+  border-left: 3px solid var(--error-red);
+  border-radius: 8px;
+}
+
+/* Form */
+.venue-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 32px;
+  text-align: left;
+}
+
+/* Labels */
+.venue-field label {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: 8px;
+  display: block;
+  font-size: 1rem;
+}
+
+/* Inputs */
+.venue-input,
+.venue-textarea,
+input[type="datetime-local"] {
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 2px solid var(--input-border);
+  border-radius: var(--appearance-border-radius);
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--appearance-font-family);
+}
+
+.venue-input:focus,
+.venue-textarea:focus,
+input[type="datetime-local"]:focus {
+  outline: none;
+  border-color: var(--brand-orange);
+  box-shadow: 0 0 0 3px var(--shadow-orange);
+}
+
+.venue-textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+/* Inline fields */
+.venue-inline-fields {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 0;
+}
+
+.venue-inline-fields div {
+  flex: 1;
+}
+
+/* Buttons */
+.venue-app-container button {
+  padding: 14px 24px;
+  background-color: var(--brand-orange);
+  color: var(--white);
+  border: none;
+  border-radius: var(--appearance-border-radius);
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 4px 12px var(--shadow-orange);
+  margin-top: 8px;
+}
+
+.venue-app-container button:hover:not(:disabled) {
+  background-color: var(--brand-orange-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--shadow-orange);
+}
+
+.venue-app-container button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.venue-app-container button:disabled {
+  background-color: var(--text-tertiary);
+  cursor: not-allowed;
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+/* Gig List */
+.gig-list {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.gig-card {
+  background-color: var(--bg-elevated);
+  padding: 20px 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--shadow);
+  margin-bottom: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.gig-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-orange), var(--brand-orange-light));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gig-card:hover {
+  box-shadow: 0 8px 24px var(--shadow-hover), 0 4px 12px var(--shadow-orange);
+  transform: translateY(-4px);
+  border-color: var(--brand-orange);
+}
+
+.gig-card:hover::before {
+  opacity: 1;
+}
+
+.gig-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  width: 100%;
+}
+
+/* Gig Card Content */
+.gig-card p {
+  margin: 10px 0;
+  font-size: 1rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.gig-card strong {
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Semantic classes for gig fields */
+.gig-title,
+.gig-description,
+.gig-date,
+.gig-pay,
+.gig-duration,
+.gig-applicants,
+.gig-app-price-range {
+  display: block;
+}
+
+/* Remove italics on description */
+.gig-description {
+  font-style: normal;
+}
+
+/* Loading and Empty State */
+.loading {
+  color: var(--brand-orange);
+  font-size: 1.2rem;
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  padding: 24px;
+}
+
+.no-gigs {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  padding: 24px;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .venue-app-container {
+    padding: 24px 20px;
+    width: 100%;
+    margin: 20px auto;
+    box-sizing: border-box;
+  }
+
+  .venue-app-container h2 {
+    font-size: 1.75rem;
+    margin-top: 0;
+  }
+
+  .venue-form {
+    gap: 16px;
+  }
+
+  .venue-input,
+  .venue-textarea,
+  input[type="datetime-local"] {
+    padding: 12px 16px;
+    width: 100%;
+  }
+
+  .venue-inline-fields {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .venue-inline-fields div {
+    margin-bottom: 0;
+  }
+
+  .venue-app-container button {
+    font-size: 1rem;
+    padding: 12px 20px;
+    margin-top: 8px;
+  }
+
+  /* Hide these fields on mobile */
+  .gig-description,
+  .gig-pay,
+  .gig-duration,
+  .gig-app-price-range {
+    display: none;
+  }
+
+  /* Stack the visible fields vertically */
+  .gig-card {
+    padding: 16px 20px;
+  }
+
+  .gig-card p {
+    margin: 8px 0;
+    font-size: 0.95rem;
+  }
+}
+

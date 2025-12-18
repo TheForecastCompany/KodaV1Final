@@ -1,0 +1,180 @@
+/* VideoShareModal.css - TikTok/Instagram Reels Style Share Modal */
+
+.video-share-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.video-share-modal {
+  background: #000;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.video-share-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.video-share-header h3 {
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-bold);
+  color: #fff;
+  margin: 0;
+}
+
+.video-share-close {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+  width: 36px;
+  height: 36px;
+}
+
+.video-share-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.video-share-content {
+  padding: 16px 0;
+}
+
+.video-share-option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.video-share-option:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.video-share-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.video-share-icon.copy {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.video-share-icon.twitter {
+  background: rgba(29, 161, 242, 0.2);
+  color: #1DA1F2;
+}
+
+.video-share-icon.facebook {
+  background: rgba(24, 119, 242, 0.2);
+  color: #1877F2;
+}
+
+.video-share-icon.email {
+  background: rgba(255, 88, 0, 0.2);
+  color: var(--brand-orange);
+}
+
+.video-share-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.video-share-label {
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  color: #fff;
+}
+
+.video-share-description {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.video-share-url {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.video-share-url-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #fff;
+  font-size: 0.85rem;
+  font-family: var(--appearance-font-family);
+  outline: none;
+  cursor: text;
+}
+
+.video-share-url-input:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .video-share-modal {
+    width: 95%;
+    max-height: 85vh;
+  }
+
+  .video-share-option {
+    padding: 14px 20px;
+  }
+
+  .video-share-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
+  }
+}
+
+
+

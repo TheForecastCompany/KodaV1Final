@@ -1,0 +1,54 @@
+/* GigActions.css - Cohesive styling */
+
+.gig-actions {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-top: 24px;
+  box-shadow: 0 4px 12px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--text-primary);
+  font-family: var(--appearance-font-family);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.gig-actions::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-orange), var(--brand-orange-light));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gig-actions:hover {
+  box-shadow: 0 8px 24px var(--shadow-hover);
+  border-color: var(--brand-orange);
+}
+
+.gig-actions:hover::before {
+  opacity: 1;
+}
+
+/* Optional: ensure child action components fill width nicely */
+.gig-actions > * {
+  width: 100%;
+}
+
+/* Responsive tweak */
+@media (max-width: 600px) {
+  .gig-actions {
+    padding: 16px 20px;
+    margin-top: 20px;
+    gap: 12px;
+  }
+}
+  

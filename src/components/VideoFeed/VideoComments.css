@@ -1,0 +1,275 @@
+/* VideoComments.css - TikTok/Instagram Reels Style Comments Panel */
+
+.video-comments-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.video-comments-panel {
+  width: 100%;
+  max-width: 500px;
+  max-height: 80vh;
+  background: #000;
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.video-comments-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.video-comments-header h3 {
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-bold);
+  color: #fff;
+  margin: 0;
+}
+
+.video-comments-close {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+  width: 36px;
+  height: 36px;
+}
+
+.video-comments-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.video-comments-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.video-comments-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.video-comments-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.video-comments-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.video-comments-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.video-comments-loading,
+.video-comments-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+}
+
+.video-comment-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.video-comment-item:last-child {
+  border-bottom: none;
+}
+
+.video-comment-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.video-comment-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.video-comment-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.video-comment-username {
+  font-weight: var(--font-weight-semibold);
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.video-comment-time {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.video-comment-text {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+  word-wrap: break-word;
+}
+
+.video-comments-input-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.video-comment-input-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.video-comment-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  padding: 10px 16px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-family: var(--appearance-font-family);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.video-comment-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.video-comment-input:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.video-comment-send-btn {
+  background: var(--brand-orange);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.video-comment-send-btn:hover:not(:disabled) {
+  background: var(--brand-orange-light);
+  transform: scale(1.05);
+}
+
+.video-comment-send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .video-comments-panel {
+    max-width: 100%;
+    max-height: 85vh;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .video-comments-header {
+    padding: 16px 20px;
+  }
+
+  .video-comments-list {
+    padding: 12px 20px;
+  }
+
+  .video-comments-input-form {
+    padding: 12px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-comments-panel {
+    max-height: 90vh;
+  }
+
+  .video-comment-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .video-comment-input-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .video-comment-send-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+
+

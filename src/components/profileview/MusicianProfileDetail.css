@@ -1,0 +1,522 @@
+/* Musician Profile Detail - Unified styling system */
+.musician-profile {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 24px;
+  background-color: var(--bg-elevated);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px var(--shadow);
+  border: 1px solid var(--border-color);
+  font-family: var(--appearance-font-family);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.musician-profile:hover {
+  box-shadow: 0 12px 32px var(--shadow);
+  border-color: var(--border-hover);
+}
+
+.musician-profile h2 {
+  font-size: 1.75rem;
+  margin-bottom: 24px;
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.musician-profile-picture-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.musician-profile-picture {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--brand-orange);
+  box-shadow: 0 4px 16px var(--shadow);
+}
+
+.musician-profile p {
+  font-size: 1rem;
+  margin: 12px 0;
+}
+
+.loading-text,
+.error-text {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.error-text {
+  color: var(--error-red);
+  font-weight: var(--font-weight-medium);
+}
+
+.message-button,
+.tip-button,
+.follow-button,
+.report-button {
+  margin-top: 16px;
+  padding: 12px 24px;
+  background: var(--brand-orange);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  font-family: var(--appearance-font-family);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.message-button:disabled,
+.tip-button:disabled,
+.follow-button:disabled {
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.message-button:hover:not(:disabled),
+.tip-button:hover:not(:disabled),
+.follow-button:hover:not(:disabled) {
+  background: var(--brand-orange-dark);
+  box-shadow: 0 4px 12px var(--shadow-orange);
+  transform: translateY(-1px);
+}
+
+.message-button:active:not(:disabled),
+.tip-button:active:not(:disabled),
+.follow-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.tip-button {
+  background: var(--success-green);
+}
+
+.tip-button:hover:not(:disabled) {
+  background: #00b359;
+  box-shadow: 0 4px 12px rgba(0, 204, 102, 0.3);
+}
+
+.report-button {
+  background: var(--error-red);
+}
+
+.report-button:hover:not(:disabled) {
+  background: #c82333;
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+  transform: translateY(-1px);
+}
+
+.report-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.musician-profile img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--border-color);
+  margin: 0 auto 24px;
+  display: block;
+  box-shadow: 0 4px 12px var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.musician-profile:hover img {
+  border-color: var(--brand-orange);
+  box-shadow: 0 6px 16px var(--shadow-orange);
+}
+
+.musician-profile strong {
+  font-weight: var(--font-weight-semibold);
+  color: var(--brand-orange);
+}
+
+.musician-profile ul {
+  list-style-type: disc;
+  padding-left: 24px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+
+.musician-profile li {
+  font-size: 1rem;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.rating-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+  font-size: 1rem;
+  padding: 16px;
+  background: var(--bg-tertiary);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.rating-summary .avg-stars {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-bold);
+}
+
+.rating-summary .star {
+  color: var(--text-tertiary);
+}
+
+.rating-summary .star.filled {
+  color: var(--brand-orange);
+}
+
+.section {
+  margin: 20px 0;
+  font-size: 1rem;
+  padding: 16px;
+  background: var(--bg-tertiary);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.section strong {
+  font-weight: var(--font-weight-semibold);
+  color: var(--brand-orange);
+}
+
+/* Fan Review Form Section */
+.fan-review-section {
+  margin-top: 40px;
+  padding: 28px;
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-tertiary) 100%);
+  border-radius: 16px;
+  border: 2px solid var(--border-color);
+  box-shadow: 0 4px 16px var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.fan-review-section:hover {
+  border-color: var(--brand-orange);
+  box-shadow: 0 6px 24px var(--shadow-orange);
+}
+
+.fan-review-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.fan-review-section h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--brand-orange), transparent);
+  border-radius: 2px;
+}
+
+/* Venue profile review section styles */
+.fan-reviews-section {
+  margin-top: 40px;
+  padding: 28px;
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-tertiary) 100%);
+  border-radius: 16px;
+  border: 2px solid var(--border-color);
+  box-shadow: 0 4px 16px var(--shadow);
+}
+
+.fan-reviews-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: 28px;
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.fan-reviews-section h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--brand-orange), transparent);
+  border-radius: 2px;
+}
+
+.fan-reviews-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fan-reviews-section p {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  padding: 24px;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  border: 1px dashed var(--border-color);
+}
+
+.fan-review {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-secondary) 100%);
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 0;
+  border: 2px solid var(--border-color);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.fan-review::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--brand-orange) 0%, var(--brand-orange-light) 100%);
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+
+.fan-review:hover {
+  border-color: var(--brand-orange);
+  box-shadow: 0 8px 24px var(--shadow-orange);
+  transform: translateY(-2px);
+}
+
+.fan-review:hover::before {
+  transform: scaleY(1);
+}
+
+.review-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.review-rating .star {
+  font-size: 1.4rem;
+  transition: all 0.2s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.review-rating .star:hover {
+  transform: scale(1.2);
+}
+
+.fan-review p {
+  font-size: 1rem;
+  margin: 12px 0;
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding: 12px;
+  background: var(--bg-tertiary);
+  border-radius: 8px;
+  border-left: 3px solid var(--brand-orange);
+}
+
+.fan-review p strong {
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-bold);
+  margin-right: 8px;
+}
+
+.fan-review small {
+  display: block;
+  color: var(--text-tertiary);
+  font-size: 0.85rem;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  font-style: italic;
+}
+
+.star {
+  color: var(--text-tertiary);
+  opacity: 0.3;
+  transition: all 0.2s ease;
+}
+
+.star.filled {
+  color: var(--brand-orange);
+  opacity: 1;
+  text-shadow: 0 0 8px rgba(255, 88, 0, 0.5);
+}
+
+/* Profile Videos Section */
+.profile-videos-section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.profile-videos-section h3 {
+  font-size: 1.25rem;
+  margin-bottom: 20px;
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-bold);
+}
+
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.video-item {
+  background: var(--bg-tertiary);
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px var(--shadow);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.video-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--shadow);
+  border-color: var(--border-hover);
+}
+
+.video-item strong {
+  color: var(--brand-orange);
+  font-weight: var(--font-weight-bold);
+  font-size: 1rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.video-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 8px;
+  background: var(--bg-secondary);
+}
+
+.video-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--brand-orange);
+  color: var(--white);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.video-player {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.15);
+  outline: none;
+  margin-bottom: 8px;
+}
+
+.video-item-description {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 8px 0;
+  line-height: 1.4;
+}
+
+.video-item-meta {
+  font-size: 0.85rem;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .musician-profile {
+    margin: 24px auto;
+    padding: 20px;
+  }
+
+  .musician-profile img {
+    width: 150px;
+    height: 150px;
+  }
+
+  .musician-profile h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .musician-profile {
+    margin: 16px;
+    padding: 16px;
+  }
+
+  .musician-profile img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .musician-profile h2 {
+    font-size: 1.25rem;
+  }
+
+  .message-button,
+  .tip-button,
+  .follow-button,
+  .report-button {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+}

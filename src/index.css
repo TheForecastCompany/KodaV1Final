@@ -1,0 +1,382 @@
+/* Light Mode (Default) */
+:root {
+  /* Brand Colors */
+  --brand-orange: #FF5800;
+  --brand-orange-light: #FF7F33;
+  --brand-orange-bg: #FFF3E6;
+  --brand-dark: #1a1a1a;
+  
+  /* Light Mode Colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-tertiary: #e8e8e8;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+  --border-color: #e0e0e0;
+  --input-border: #FF9266;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --shadow-hover: rgba(0, 0, 0, 0.15);
+  
+  /* Status Colors */
+  --error-red: #d9534f;
+  --success-green: #28a745;
+  --warning-yellow: #ffc107;
+  --info-blue: #17a2b8;
+  
+  /* White */
+  --white: #ffffff;
+  --black: #000000;
+  
+  /* Additional variables */
+  --bg-elevated: var(--bg-primary);
+  --input-bg: var(--bg-primary);
+  --border-hover: var(--border-color);
+  --shadow-orange: rgba(255, 88, 0, 0.15);
+  
+  /* Appearance Settings - Default values */
+  --appearance-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  --appearance-font-size: 1rem;
+  --appearance-font-weight: 400;
+  --appearance-line-height: 1.5;
+  --appearance-border-radius: 8px;
+  --appearance-transition-duration: 0.3s;
+  
+  /* Font weight levels - these will be dynamically updated based on base weight */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+}
+
+/* Dark Mode - Professional Black & Dark Grey with Orange Accents */
+html[data-theme="dark"],
+html.dark-mode,
+[data-theme="dark"],
+.dark-mode {
+  /* Brand Colors - Orange as accent */
+  --brand-orange: #FF5800;
+  --brand-orange-light: #FF7F33;
+  --brand-orange-dark: #CC4600;
+  --brand-orange-bg: #1a0f08;
+  --brand-dark: #f5f5f5;
+  
+  /* Dark Mode Colors - Deep blacks and dark greys */
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #141414;
+  --bg-tertiary: #1f1f1f;
+  --bg-elevated: #1a1a1a;
+  --text-primary: #f5f5f5;
+  --text-secondary: #b8b8b8;
+  --text-tertiary: #888888;
+  --border-color: #2a2a2a;
+  --border-hover: #3a3a3a;
+  --input-border: #FF5800;
+  --input-bg: #141414;
+  --shadow: rgba(0, 0, 0, 0.5);
+  --shadow-hover: rgba(0, 0, 0, 0.7);
+  --shadow-orange: rgba(255, 88, 0, 0.2);
+  
+  /* Status Colors (adjusted for dark) */
+  --error-red: #ff4444;
+  --success-green: #00cc66;
+  --warning-yellow: #ffaa00;
+  --info-blue: #0099ff;
+}
+
+/* High Contrast Mode - Enhanced visibility for accessibility */
+html[data-high-contrast="true"],
+html.high-contrast,
+[data-high-contrast="true"],
+.high-contrast {
+  /* High contrast colors - maximum contrast ratios */
+  --bg-primary: #000000;
+  --bg-secondary: #000000;
+  --bg-tertiary: #1a1a1a;
+  --bg-elevated: #000000;
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --text-tertiary: #ffffff;
+  --border-color: #ffffff;
+  --border-hover: #ffffff;
+  --input-border: #ffffff;
+  --input-bg: #000000;
+  --shadow: rgba(255, 255, 255, 0.3);
+  --shadow-hover: rgba(255, 255, 255, 0.5);
+  --shadow-orange: rgba(255, 88, 0, 0.8);
+  
+  /* Enhanced brand colors for visibility */
+  --brand-orange: #FF8800;
+  --brand-orange-light: #FFAA33;
+  --brand-orange-dark: #FF6600;
+  
+  /* High contrast status colors */
+  --error-red: #ff0000;
+  --success-green: #00ff00;
+  --warning-yellow: #ffff00;
+  --info-blue: #00ffff;
+  
+  /* Force high contrast on all elements */
+  --white: #ffffff;
+  --black: #000000;
+}
+
+/* High contrast mode for light theme */
+html[data-high-contrast="true"][data-theme="light"],
+html.high-contrast.light-mode {
+  --bg-primary: #ffffff;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #ffffff;
+  --bg-elevated: #ffffff;
+  --text-primary: #000000;
+  --text-secondary: #000000;
+  --text-tertiary: #000000;
+  --border-color: #000000;
+  --border-hover: #000000;
+  --input-border: #000000;
+  --input-bg: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.5);
+  --shadow-hover: rgba(0, 0, 0, 0.7);
+}
+
+/* High contrast mode enhancements - thicker borders and outlines */
+html[data-high-contrast="true"] *,
+html.high-contrast * {
+  border-width: 2px !important;
+}
+
+html[data-high-contrast="true"] input,
+html[data-high-contrast="true"] textarea,
+html[data-high-contrast="true"] select,
+html[data-high-contrast="true"] button,
+html.high-contrast input,
+html.high-contrast textarea,
+html.high-contrast select,
+html.high-contrast button {
+  border-width: 2px !important;
+  outline: 2px solid currentColor !important;
+  outline-offset: 2px;
+}
+
+html[data-high-contrast="true"] a,
+html.high-contrast a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+}
+
+html[data-high-contrast="true"] button:focus,
+html[data-high-contrast="true"] input:focus,
+html[data-high-contrast="true"] textarea:focus,
+html[data-high-contrast="true"] select:focus,
+html.high-contrast button:focus,
+html.high-contrast input:focus,
+html.high-contrast textarea:focus,
+html.high-contrast select:focus {
+  outline: 3px solid var(--brand-orange) !important;
+  outline-offset: 3px !important;
+}
+
+/* Set root font size to match appearance setting */
+/* This is the base font size that all rem units will scale from */
+html {
+  font-size: var(--appearance-font-size, 1rem);
+  /* Ensure font-size scaling is applied globally */
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--appearance-font-family);
+  font-size: 100%; /* Use 100% to inherit from html, which uses the CSS variable */
+  font-weight: var(--appearance-font-weight);
+  line-height: var(--appearance-line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color var(--appearance-transition-duration) ease, 
+              color var(--appearance-transition-duration) ease,
+              font-size var(--appearance-transition-duration) ease,
+              font-weight var(--appearance-transition-duration) ease;
+}
+
+/* Make all text elements inherit font-size and font-family from body for proper scaling */
+/* This ensures text scales with the user's font size and family preference */
+p, span, div, a, li, td, th, label, input, textarea, select, button, .text {
+  font-size: inherit;
+  font-family: inherit;
+}
+
+/* Global font-size scaling - ensure all elements scale with base font size */
+/* Convert px to rem: divide px by 16 (base font size) */
+/* This ensures all font sizes scale proportionally with the user's preference */
+* {
+  /* Use rem units for font-size to ensure scaling with root font size */
+  /* If font-size is set in px, it will be overridden by rem-based calculations */
+}
+
+/* Force all font-size declarations to use rem-based scaling */
+/* This ensures components with hardcoded px values still scale */
+html {
+  /* Base font size is set via CSS variable --appearance-font-size */
+  /* All rem units will scale relative to this */
+  font-size: var(--appearance-font-size, 1rem);
+}
+
+/* Ensure all rem-based font sizes scale correctly */
+/* Components using rem will automatically scale with the base font size */
+
+/* Global font-size scaling rule */
+/* This ensures that all font-size declarations scale with the base font size */
+/* Elements with rem/em units will automatically scale */
+/* Elements with px units should be converted to rem for proper scaling */
+
+/* Force font-size and font-family inheritance for common text elements to ensure scaling */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+input[type="tel"],
+input[type="url"],
+textarea,
+select {
+  font-size: inherit; /* Inherit from parent, which scales with base font size */
+  font-family: inherit; /* Inherit font family from parent */
+}
+
+/* Ensure buttons scale with font size */
+button,
+.button,
+.btn {
+  font-size: inherit; /* Inherit from parent, which scales with base font size */
+}
+
+/* Ensure all text in cards and containers scales */
+.card,
+.modal,
+.dropdown,
+.tooltip {
+  font-size: inherit; /* Inherit from parent, which scales with base font size */
+}
+
+/* Headings use relative sizes that scale with base font size */
+h1 { font-size: 2.5em !important; }
+h2 { font-size: 2em !important; }
+h3 { font-size: 1.75em !important; }
+h4 { font-size: 1.5em !important; }
+h5 { font-size: 1.25em !important; }
+h6 { font-size: 1.125em !important; }
+
+/* Apply base font weight and font family globally */
+* {
+  font-weight: inherit;
+  font-family: inherit;
+}
+
+/* Base font weight and font family for body and text elements */
+body, p, span, div, a, li, td, th {
+  font-weight: var(--appearance-font-weight);
+  font-family: var(--appearance-font-family);
+}
+
+/* Headings use bold weight and appearance font family */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--font-weight-bold);
+  font-family: var(--appearance-font-family);
+}
+
+/* Buttons use medium weight and appearance font family */
+button, .button, .btn {
+  font-weight: var(--font-weight-medium);
+  font-family: var(--appearance-font-family);
+}
+
+/* Strong and bold text */
+strong, b {
+  font-weight: var(--font-weight-bold);
+}
+
+/* Labels and form text */
+label {
+  font-weight: var(--font-weight-medium);
+  font-family: var(--appearance-font-family);
+}
+
+/* Inputs and form elements use base weight and appearance font family */
+input, textarea, select {
+  font-weight: var(--appearance-font-weight);
+  font-family: var(--appearance-font-family);
+}
+
+/* Reduced motion support */
+html[data-reduced-motion="true"] *,
+html.reduced-motion * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* No animations */
+html[data-no-animations="true"] *,
+html.no-animations * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Compact mode */
+html[data-compact-mode="true"] *,
+html.compact-mode * {
+  --appearance-line-height: 1.25;
+}
+
+html[data-compact-mode="true"] body,
+html.compact-mode body {
+  line-height: 1.25;
+}
+
+/* Apply border radius to common elements */
+button,
+input,
+textarea,
+select,
+.card,
+.modal,
+.dropdown {
+  border-radius: var(--appearance-border-radius);
+}
+
+/* Apply transition duration globally */
+* {
+  transition-duration: var(--appearance-transition-duration);
+}
+
+/* But allow specific overrides */
+*[style*="transition"] {
+  transition-duration: var(--appearance-transition-duration);
+}
+
+/* Code elements should use monospace, but respect appearance setting if monospace is selected */
+code {
+  font-family: var(--appearance-font-family);
+}
+
+/* If user selected monospace, code will use it; otherwise fallback to monospace */
+code:not([style*="font-family"]) {
+  font-family: var(--appearance-font-family, source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace);
+}
+
+/* All dropdown/select text should be black for readability on white backgrounds */
+select,
+select option {
+  color: #000000 !important;
+}
+
+select option {
+  background-color: #ffffff;
+}
