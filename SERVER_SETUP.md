@@ -11,14 +11,14 @@ The payment functionality requires a backend server to create Stripe checkout se
 
 2. **Create a `.env` file** in the `gig-finder-app` directory with your Stripe secret key:
    ```
-   STRIPE_SECRET_KEY=sk_test_51S3NlcLLdu8F6YV8Fzzj9mBEOLGz4TC8gN5OHMJCUkbk6p1hdeGthbk0PY44d59YaRibZHHJTrk7q0FsYP5JGEgV009JGhutJU
+   STRIPE_SECRET_KEY=sk_test_YOUR_STRIPE_SECRET_KEY_HERE
    ```
    
    **Important:** Make sure `.env` is in your `.gitignore` file to keep your secret key secure!
    
    Alternatively, you can set it as an environment variable:
    ```bash
-   export STRIPE_SECRET_KEY=sk_test_51S3NlcLLdu8F6YV8Fzzj9mBEOLGz4TC8gN5OHMJCUkbk6p1hdeGthbk0PY44d59YaRibZHHJTrk7q0FsYP5JGEgV009JGhutJU
+   export STRIPE_SECRET_KEY=sk_test_YOUR_STRIPE_SECRET_KEY_HERE
    ```
 
 3. **Start the payment server:**
